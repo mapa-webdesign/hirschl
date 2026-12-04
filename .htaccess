@@ -1,8 +1,13 @@
-# HTTPS und www erzwingen
 RewriteEngine On
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} !^www\. [NC]
+
+# friedrich-hirschl.de ohne www -> https://www.friedrich-hirschl.de
+RewriteCond %{HTTP_HOST} ^friedrich-hirschl\.de$ [NC]
 RewriteRule ^ https://www.friedrich-hirschl.de%{REQUEST_URI} [L,R=301]
+
+# Alle anderen Adressen: HTTPS erzwingen (gleicher Host)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Alte Unterseiten (Telekom Homepage-Designer) auf die Abschnitte der Onepage umleiten
 RewriteRule ^Friedrich-Hirschl/?$ /#vita [R=301,L,NE]
