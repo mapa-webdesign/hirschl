@@ -167,3 +167,8 @@ nav a:hover{color:var(--blue-2)}
 .footer-inner p{margin:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.site-header,.hero-actions,.site-footer{display:none}.archive details{display:block}}
+
+/* Videos */
+.video{margin:1.5rem 0 0}
+.video video{width:100%;height:auto;display:block;background:#000;border-radius:2px;box-shadow:0 10px 26px -14px rgba(0,0,0,.45)}
+.video figcaption{font-family:var(--sans);font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
